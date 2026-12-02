@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe3">
+  <title>Kasir Kantin Digital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">K</div><div><strong>KantinKu</strong><small>Kasir Digital</small></div></div>
+      <div class="side-label">MENU UTAMA</div>
+      <button class="nav active" data-page="transaksi"><span>▦</span> Transaksi</button>
+      <button class="nav" data-page="menu"><span>☷</span> Daftar Menu</button>
+      <button class="nav" data-page="laporan"><span>▤</span> Laporan Penjualan</button>
+      <div class="sidebar-note"><span class="status-dot"></span> Aplikasi siap digunakan</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">SISTEM KASIR KANTIN</p><h1 id="page-title">Transaksi Pembelian</h1></div>
+        <div class="today" id="today"></div>
+      </header>
+
+      <section class="page active" id="page-transaksi">
+        <div class="welcome"><div><h2>Selamat datang! 👋</h2><p>Pilih menu kantin dan mulai transaksi hari ini.</p></div><div class="welcome-icon">🥡</div></div>
+        <div class="transaction-layout">
+          <section class="panel menu-panel">
+            <div class="section-head"><div><h3>Pilih Menu</h3><p>8 menu tersedia</p></div><span class="soft-tag">MENU KANTIN</span></div>
+            <div class="menu-grid" id="menu-grid"></div>
+            <div class="add-row"><label for="quantity">Jumlah beli</label><input id="quantity" type="number" min="1" max="99" value="1"><button class="primary" id="add-button">＋ Tambah Pesanan</button></div>
+          </section>
+          <section class="panel cart-panel">
+            <div class="section-head"><div><h3>Keranjang</h3><p id="cart-count">Belum ada item</p></div><span class="cart-icon">🛒</span></div>
+            <div class="cart-wrap"><table><thead><tr><th>Menu</th><th>Jml</th><th>Subtotal</th><th></th></tr></thead><tbody id="cart-body"><tr><td colspan="4" class="empty">Keranjang masih kosong</td></tr></tbody></table></div>
+            <div class="total-box"><span>Total pembayaran</span><strong id="total">Rp 0</strong></div>
+            <label class="field-label" for="payment">Uang pembayaran (Rp)</label>
+            <input class="payment-input" id="payment" type="number" min="0" placeholder="Contoh: 50000">
+            <div class="change-line"><span>Kembalian</span><strong id="change">Rp 0</strong></div>
+            <button class="primary pay-button" id="pay-button">Bayar &amp; Cetak Struk</button>
+            <button class="secondary full" id="reset-button">Batalkan Transaksi</button>
+            <p class="hint">Transaksi tersimpan di browser perangkat ini.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-menu">
+        <div class="panel">
+          <div class="section-head"><div><h3>Daftar Menu Kantin</h3><p>Menu dan harga sesuai program C++ kamu.</p></div><span class="soft-tag">8 PRODUK</span></div>
+          <div class="table-wrap"><table><thead><tr><th>No.</th><th>Nama Menu</th><th>Harga</th></tr></thead><tbody id="menu-table"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-laporan">
+        <div class="stats">
+          <div class="stat-card"><span>Total transaksi</span><strong id="stat-transactions">0</strong><small>Transaksi tersimpan</small></div>
+          <div class="stat-card"><span>Total pendapatan</span><strong id="stat-income">Rp 0</strong><small>Akumulasi penjualan</small></div>
+          <div class="stat-card"><span>Item terjual</span><strong id="stat-items">0</strong><small>Seluruh menu</small></div>
+        </div>
+        <div class="panel report-panel">
+          <div class="section-head"><div><h3>Riwayat Penjualan</h3><p>Rincian transaksi yang telah dibayar.</p></div><button class="secondary" id="refresh-report">↻ Perbarui</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Rincian pesanan</th><th>Total</th></tr></thead><tbody id="report-body"><tr><td colspan="3" class="empty">Belum ada transaksi penjualan.</td></tr></tbody></table></div>
+          <div class="best-seller"><span>🏆 Menu paling laris</span><strong id="best-seller">Belum ada data</strong></div>
+        </div>
+      </section>
+      <footer>Kasir Kantin Digital <span>•</span> Dibuat untuk kebutuhan kantin</footer>
+    </main>
+  </div>
+
+  <dialog id="receipt-dialog">
+    <div class="receipt">
+      <div class="receipt-head"><div class="brand-mark">K</div><h2>STRUK BELANJA</h2><p>KANTIN DIGITAL</p></div>
+      <div id="receipt-content"></div>
+      <div class="receipt-thanks">Terima kasih telah berbelanja!</div>
+      <div class="receipt-actions"><button class="secondary" id="close-receipt">Tutup</button><button class="primary" id="print-receipt">Cetak Struk</button></div>
+    </div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
